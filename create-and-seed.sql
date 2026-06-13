@@ -33,14 +33,33 @@
 -- Step 1: Create the database
 -- ============================================================
 
-
+CREATE DATABASE restaurant_db;
 
 -- ============================================================
 -- Step 2: Create the table
 -- ============================================================
 
-
+CREATE TABLE IF NOT EXISTS menu_items (
+    item_id SERIAL PRIMARY KEY,
+    name VARCHAR(150) NOT NULL,
+    cuisine VARCHAR(100),
+    price DECIMAL(5, 2) NOT NULL,
+    vegetarian BOOLEAN DEFAULT FALSE,
+    calories INT,
+    available BOOLEAN DEFAULT TRUE,
+    UNIQUE (name)
+);
 
 -- ============================================================
 -- Step 3: Insert seed data (at least 8 rows)
 -- ============================================================
+
+INSERT INTO menu_items (name, cuisine, price, vegetarian, calories) VALUES
+('Margherita Pizza', 'Italian', 12.99, TRUE, 800),
+('Spaghetti Carbonara', 'Italian', 14.99, FALSE, 950),
+('Vegetable Stir Fry', 'Chinese', 10.99, TRUE, 600),
+('Kung Pao Chicken', 'Chinese', 13.99, FALSE, 850),
+('Tacos al Pastor', 'Mexican', 9.99, FALSE, 700),
+('Veggie Burrito', 'Mexican', 11.99, TRUE, 650),
+('Caesar Salad', 'American', 8.99, TRUE, 400),
+('Grilled Salmon', 'American', 16.99, FALSE, 900);
